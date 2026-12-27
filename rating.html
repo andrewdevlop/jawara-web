@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rating Jawara</title>
+<style>
+body{font-family:sans-serif;background:#FFF8E7;padding:20px;text-align:center}
+.card{background:#fff;border-radius:16px;padding:20px;max-width:420px;margin:auto;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.stars{font-size:42px;cursor:pointer}
+.stars span{color:#ddd}
+.stars span.on{color:#FFC107}
+select,input,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}
+button{background:#8B0000;color:#fff;border:none;font-weight:bold}
+#hasil{margin-top:12px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>⭐ Rating Menu Jawara</h2>
+<p>Pilih menu, kasih bintang!</p>
+
+<select id="menu">
+<option value="Sate Kambing Murni 10 tusuk">Sate Kambing Murni 10 tusuk</option>
+<option value="Sate Kambing Murni 5 tusuk">Sate Kambing Murni 5 tusuk</option>
+<option value="Sate Kambing Campur 10 tusuk">Sate Kambing Campur 10 tusuk</option>
+<option value="Sate Kambing Campur 5 tusuk">Sate Kambing Campur 5 tusuk</option>
+<option value="Sate Ayam 10 tusuk">Sate Ayam 10 tusuk</option>
+<option value="Sate Ayam 5 tusuk">Sate Ayam 5 tusuk</option>
+<option value="Sate Sapi 10 tusuk">Sate Sapi 10 tusuk</option>
+<option value="Sate Sapi 5 tusuk">Sate Sapi 5 tusuk</option>
+<option value="Sate Kambing Ati 10 tusuk">Sate Kambing Ati 10 tusuk</option>
+<option value="Sate Kambing Ati 5 tusuk">Sate Kambing Ati 5 tusuk</option>
+<option value="Tongseng Kambing">Tongseng Kambing</option>
+<option value="Tongseng Gule">Tongseng Gule</option>
+<option value="Tongseng Tengkleng">Tongseng Tengkleng</option>
+<option value="Tongseng Ayam">Tongseng Ayam</option>
+<option value="Tongseng Sapi">Tongseng Sapi</option>
+<option value="Sop Kambing">Sop Kambing</option>
+<option value="Tengkleng Kambing">Tengkleng Kambing</option>
+<option value="Sop Iga Sapi">Sop Iga Sapi</option>
+<option value="Sop Ayam">Sop Ayam</option>
+<option value="Soto Daging">Soto Daging</option>
+<option value="Soto Ayam">Soto Ayam</option>
+<option value="Nasi Putih">Nasi Putih</option>
+<option value="Nasi Goreng Kambing">Nasi Goreng Kambing</option>
+<option value="Nasi Goreng Ayam">Nasi Goreng Ayam</option>
+<option value="Nasi Goreng Sapi">Nasi Goreng Sapi</option>
+<option value="Kerupuk Putih Kampung">Kerupuk Putih Kampung</option>
+<option value="Telur Matasapi / Dadar">Telur Matasapi / Dadar</option>
+<option value="Spaghetti Sambal Matah">Spaghetti Sambal Matah</option>
+<option value="spaghetti aglio e olio">spaghetti aglio e olio</option>
+<option value="spaghetti chicken mushroom cream">spaghetti chicken mushroom cream</option>
+<option value="chicken steak selat solo">chicken steak selat solo</option>
+<option value="Jus Alpukat">Jus Alpukat</option>
+<option value="Jus Melon">Jus Melon</option>
+<option value="Jus Buah Naga">Jus Buah Naga</option>
+<option value="Jus Jambu Merah">Jus Jambu Merah</option>
+<option value="Jus Sirsak">Jus Sirsak</option>
+<option value="Jus Wortel">Jus Wortel</option>
+<option value="Jus Timun">Jus Timun</option>
+<option value="Teh Tawar Panas">Teh Tawar Panas</option>
+<option value="Es Teh Tawar">Es Teh Tawar</option>
+<option value="Teh Manis Panas">Teh Manis Panas</option>
+<option value="Es Teh Manis">Es Teh Manis</option>
+<option value="Jeruk Panas">Jeruk Panas</option>
+<option value="Es Jeruk">Es Jeruk</option>
+<option value="Jeruk Nipis Panas">Jeruk Nipis Panas</option>
+<option value="Es Jeruk Nipis">Es Jeruk Nipis</option>
+<option value="Lemon Tea Panas">Lemon Tea Panas</option>
+<option value="Es Lemon Tea">Es Lemon Tea</option>
+<option value="Es Tebu Murni">Es Tebu Murni</option>
+<option value="Susu Putih Panas">Susu Putih Panas</option>
+<option value="Air Mineral">Air Mineral</option>
+<option value="Teh Botol / Fruit Tea">Teh Botol / Fruit Tea</option>
+<option value="Jagung Kukus">Jagung Kukus</option>
+<option value="Ubi Kukus">Ubi Kukus</option>
+<option value="Singkong Kukus">Singkong Kukus</option>
+<option value="Kacang Tanah Kukus">Kacang Tanah Kukus</option>
+<option value="Talas Kukus">Talas Kukus</option>
+</select>
+
+<div class="stars" id="stars">
+<span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+</div>
+<p id="rata">Rata-rata: -</p>
+
+<input id="kode" placeholder="Kode Pesanan (boleh kosong)">
+<button onclick="kirim()">KIRIM RATING</button>
+<p id="hasil"></p>
+</div>
+
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbwb-YTo-JrixtwtjfBfsEtVgK926yWxt-ZDUvnBwqNwDrdUQXEKXRmgbM3y-KC-PPIU/exec";
+let bintang = 0;
+let dataRating = {};
+document.querySelectorAll('#stars span').forEach(s=>{
+  s.onclick=()=>{
+    bintang = Number(s.dataset.v);
+    document.querySelectorAll('#stars span').forEach((x,i)=>{ x.classList.toggle('on', i < bintang) });
+  }
+});
+async function load(){
+  try{
+    const r = await fetch(URL);
+    dataRating = await r.json();
+    updateRata();
+  }catch(e){}
+}
+function updateRata(){
+  const m = document.getElementById('menu').value;
+  const d = dataRating[m];
+  document.getElementById('rata').innerText = d ? `Rata-rata: ⭐ ${(d.sum/d.count).toFixed(1)} (${d.count} orang)` : `Rata-rata: Belum ada rating`;
+}
+document.getElementById('menu').onchange = updateRata;
+async function kirim(){
+  if(!bintang){ alert('Pilih bintang dulu beb!'); return; }
+  document.getElementById('hasil').innerText = 'Mengirim...';
+  try{
+    await fetch(URL, {method:'POST', mode:'no-cors', body: JSON.stringify({menu: document.getElementById('menu').value, bintang: bintang, kode: document.getElementById('kode').value})});
+    document.getElementById('hasil').innerText = '✅ Makasih! Rating kamu udah ke-save!';
+    setTimeout(load, 1500);
+  }catch(e){ document.getElementById('hasil').innerText = '❌ Gagal, coba lagi ya'; }
+}
+load();
+</script>
+</body>
+</html>
